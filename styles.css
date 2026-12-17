@@ -1634,6 +1634,82 @@ html.js-enabled body.research-detail-page.page-leaving {
     .research-story-page .detail-hero-grid > div:first-child > .back-link { top: -22px; }
 }
 
+/* Original microchannel-and-droplet brand lockup. */
+.home-page .brand { gap: 12px; }
+.home-page .brand-mark { display: block; width: 94.5px; height: 54px; flex-shrink: 0; background: transparent; }
+.home-page .brand-mark img { display: block; width: 100%; height: 100%; }
+.home-page .brand strong { max-width: none; font-weight: 500; letter-spacing: 0; }
+.home-page .brand-name { display: block; font-size: 22px; font-weight: 650; line-height: 1.05; letter-spacing: -.035em; color: #102532; }
+.home-page .brand-descriptor { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; line-height: 1.2; letter-spacing: .025em; }
+.home-page .brand small { margin-top: 5px; font-size: 8px; font-weight: 500; letter-spacing: .17em; }
+@media (max-width: 760px) {
+    .home-page .brand { gap: 9px; }
+    .home-page .brand-mark { width: 77px; height: 44px; }
+    .home-page .brand-name { font-size: 20px; }
+    .home-page .brand-descriptor { font-size: 10px; }
+    .home-page .brand small { font-size: 7px; margin-top: 4px; }
+}
+/* Editorial research details: clear direction cards and quieter publication panels. */
+.research-story-page .detail-hero { padding-bottom: 44px; }
+.research-story-page .detail-hero-summary { max-width: 720px; padding-left: 18px; border-left: 2px solid var(--yellow); }
+.research-story-page .research-directions { background: #f4f5f6; }
+.research-story-page .research-direction {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(28px, 4vw, 64px);
+    margin-bottom: 24px;
+    padding: clamp(28px, 3.4vw, 48px);
+    border: 1px solid rgb(17 24 39 / 6%);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 6px 24px rgb(17 24 39 / 3%);
+}
+.research-story-page .direction-number { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; height: 32px; padding: 0 10px; margin-bottom: 24px; border-radius: 999px; background: #fff4c2; color: #766014; font-size: 12px; letter-spacing: .06em; }
+.research-story-page .research-direction h2 { font-size: clamp(26px, 2.5vw, 36px); line-height: 1.16; font-weight: 500; }
+.research-story-page .research-direction-heading > p { margin-top: 20px; font-size: 16px; line-height: 1.8; }
+.research-story-page .direction-publications { padding: 24px; border: 0; border-radius: 16px; background: #f6f7f8; }
+.research-story-page .direction-publications h3 { margin-bottom: 20px; font-size: 10px; letter-spacing: .12em; color: #68717e; }
+.research-story-page .direction-publications a + a { margin-top: 20px; padding-top: 20px; border-color: #e1e4e8; }
+.research-story-page .direction-publications a span { margin-bottom: 8px; color: var(--red); font-size: 12px; line-height: 1.5; }
+.research-story-page .direction-publications a strong { font-size: 15px; line-height: 1.6; font-weight: 500; }
+.research-story-page .research-all-publications { margin: 8px 0 0; padding: 12px 20px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+@media (max-width: 760px) {
+    .research-story-page, .research-story-page main, .research-story-page .research-directions { scroll-snap-type: none; }
+    .research-story-page .detail-hero + .section-block { padding: 24px 0; }
+    .research-story-page .research-direction { display: block; min-height: 0; margin-bottom: 18px; padding: 24px 20px; border-radius: 18px; scroll-snap-align: none; }
+    .research-story-page .direction-number { margin-bottom: 16px; }
+    .research-story-page .research-direction-heading > p { font-size: 15px; line-height: 1.75; margin-top: 16px; }
+    .research-story-page .research-direction-copy { margin-top: 24px; }
+    .research-story-page .direction-publications { padding: 20px 16px; border-radius: 12px; }
+    .research-story-page .direction-publications a strong { font-size: 14px; }
+}
+/* Frosted navigation, soft selected pills and a compact-screen disclosure. */
+.home-page .site-header { background: rgba(255,255,255,.86); -webkit-backdrop-filter: saturate(160%) blur(20px); backdrop-filter: saturate(160%) blur(20px); border-bottom: 1px solid rgb(17 24 39 / 7%); }
+.home-page .main-nav a { padding: 11px 15px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .015em; text-transform: none; transition: background-color .22s ease, color .22s ease; }
+.home-page .main-nav a::after { display: none; }
+.home-page .main-nav a:hover { background: #eef0f2; color: var(--ink); }
+.home-page .main-nav a.active { background: #eef0f2; color: var(--ink); }
+.home-page .main-nav a[href="join-us.html"] { background: var(--ink); color: #fff; }
+.home-page .main-nav a[href="join-us.html"]:hover { background: #344054; }
+.home-page .nav-menu-toggle { display: none; }
+@media (min-width: 1101px) {
+    .home-page .nav-shell { min-height: 76px; }
+    .home-page .main-nav { gap: 5px !important; }
+}
+@media (max-width: 1100px) {
+    .home-page .nav-shell { position: relative; min-height: 76px; padding: 12px 0; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 14px; }
+    .js-enabled .home-page .nav-menu-toggle { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-left: auto; padding: 10px 17px; border: 1px solid var(--line); border-radius: 999px; background: #f4f5f6; color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+    .js-enabled .home-page .main-nav { display: none; position: absolute; top: calc(100% + 8px); right: 0; width: min(300px, calc(100vw - 36px)); margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: 0 16px 45px rgb(17 24 39 / 12%); overflow: visible; }
+    .js-enabled .home-page .main-nav.nav-open { display: flex; flex-direction: column; align-items: stretch; gap: 5px; }
+    .home-page .main-nav a { font-size: 14px; padding: 12px 16px; }
+    .home-page .main-nav a[href="join-us.html"] { text-align: center; margin-top: 4px; }
+}
+@media (max-width: 400px) {
+    .home-page .brand { gap: 8px; }
+    .home-page .brand strong { font-size: 12px; max-width: 190px; }
+    .home-page .brand-mark { width: 63px; height: 36px; flex-shrink: 0; }
+    .home-page .nav-menu-toggle { padding: 9px 12px; }
+}
 /* Compact right-aligned desktop navigation and research overview. */
 @media (min-width: 1101px) {
     .home-page .main-nav { flex: 0 0 auto; justify-content: flex-end; margin-left: auto; gap: 26px; }
@@ -1641,6 +1717,42 @@ html.js-enabled body.research-detail-page.page-leaving {
 .research-overview-heading { align-items: flex-start; gap: 36px; }
 .research-overview-heading .page-main-title { flex: 0 0 34%; }
 .research-overview-heading > p { flex: 1; margin: 0; color: var(--muted); font-size: 18px; line-height: 1.65; max-width: none; }
+.publication-year-filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+.publication-year-filters button { border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.publication-year-filters button:hover { border-color: var(--red); }
+.publication-year-filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.publication-year-filters button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.publication-filter-status { color: var(--muted); font-size: 13px; margin: 0 0 24px; }
+.publication-year-block[hidden] { display: none; }
+/* Quiet, native-scroll motion and rounded controls; keep the existing layout. */
+.home-page .button {
+    border-radius: 999px;
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .3s ease, transform .3s cubic-bezier(.22,1,.36,1);
+}
+@media (hover: hover) and (pointer: fine) {
+    .home-page .button:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgb(0 0 0 / 10%); }
+}
+.home-page .button:active { transform: scale(.98); box-shadow: none; }
+.home-page a:focus-visible, .home-page [tabindex]:focus-visible { outline: 3px solid var(--yellow); outline-offset: 5px; }
+.home-page :is(.research-hover-card, .featured-pub-image, .member-photo) { border-radius: 12px; }
+.js-enabled .home-page:not(.inner-page) .reveal.is-visible :is(.section-heading-row, .pi-copy, .news-text-item, .research-hover-card, .featured-pub-card, .student-card, .join-grid > *) {
+    opacity: 1; transform: none; transition-delay: 0s;
+}
+html.js-enabled .home-page .motion-item {
+    opacity: 0 !important;
+    transform: none !important;
+    translate: 0 22px;
+    transition: opacity .65s cubic-bezier(.22,1,.36,1), translate .85s cubic-bezier(.22,1,.36,1) !important;
+    transition-delay: 0s !important;
+}
+html.js-enabled .home-page .motion-item.motion-visible { opacity: 1 !important; translate: 0 0; }
+html.js-enabled .home-page .motion-item:focus-within { opacity: 1 !important; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    html.js-enabled .home-page .motion-item { opacity: 1 !important; translate: none; transition: none !important; }
+    .home-page .button { transition: none; }
+    .home-page .button:hover, .home-page .button:active { transform: none; }
+}
 @media (max-width: 760px) {
     .research-overview-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
     .research-overview-heading > p { font-size: 16px; line-height: 1.6; }

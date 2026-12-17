@@ -1,5 +1,41 @@
 document.documentElement.classList.add('js-enabled');
 
+// A disclosure menu on compact screens; ordinary links remain usable without JS.
+const navigation = document.querySelector('.main-nav');
+if (navigation) {
+    navigation.id = 'main-navigation';
+    const menuButton = document.createElement('button');
+    menuButton.type = 'button';
+    menuButton.className = 'nav-menu-toggle';
+    menuButton.textContent = 'Menu';
+    menuButton.setAttribute('aria-controls', navigation.id);
+    menuButton.setAttribute('aria-expanded', 'false');
+    const closeMenu = () => {
+        menuButton.setAttribute('aria-expanded', 'false');
+        navigation.classList.remove('nav-open');
+    };
+    menuButton.addEventListener('click', () => {
+        const open = menuButton.getAttribute('aria-expanded') !== 'true';
+        menuButton.setAttribute('aria-expanded', String(open));
+        navigation.classList.toggle('nav-open', open);
+    });
+    navigation.before(menuButton);
+    navigation.querySelectorAll('a').forEach((link) => {
+        if (link.classList.contains('active')) link.setAttribute('aria-current', 'page');
+        link.addEventListener('click', closeMenu);
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+            closeMenu();
+            menuButton.focus();
+        }
+    });
+    document.addEventListener('click', (event) => {
+        if (!navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+    });
+    window.matchMedia('(max-width: 1100px)').addEventListener('change', closeMenu);
+}
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const showPage = () => {
@@ -38,16 +74,8 @@ document.addEventListener('click', (event) => {
     window.setTimeout(() => window.location.assign(destination.href), 300);
 });
 
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            revealObserver.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.1, rootMargin: '0px 0px -35px' });
-
-document.querySelectorAll('.reveal').forEach((section) => revealObserver.observe(section));
+// Visibility is handled per element below, after the responsive layout is built.
+document.querySelectorAll('.reveal').forEach((section) => section.classList.add('is-visible'));
 
 // Mobile home: every section and card is a vertical swipe destination.
 if (document.body.matches('.home-page:not(.inner-page)')) {
@@ -129,3 +157,38 @@ if (document.body.matches('.home-page:not(.inner-page)')) {
     }).observe(header);
     updateMobileHome();
 }
+
+// Small, one-time reveals follow native scrolling without intercepting wheel/touch.
+const motionSelector = '.section-heading-row, .research-hover-card, .featured-pub-card, .student-card, .pi-spotlight, .news-text-item, .research-direction, .join-grid > div, .mobile-pi-bio-panel > .site-container';
+const motionSeen = new WeakSet();
+const motionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.add('motion-visible');
+        motionObserver.unobserve(target);
+    });
+}, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
+
+const prepareMotion = () => {
+    document.querySelectorAll(motionSelector).forEach((element) => {
+        if (motionSeen.has(element)) return;
+        motionSeen.add(element);
+        // Do not hide content already on screen or restored by browser history.
+        if (reducedMotion.matches || element.getBoundingClientRect().top < window.innerHeight - 24) return;
+        element.classList.add('motion-item');
+        motionObserver.observe(element);
+    });
+};
+prepareMotion();
+// News is rendered asynchronously; mobile cards can also be rebuilt on resize.
+let motionFrame;
+new MutationObserver(() => {
+    if (motionFrame) return;
+    motionFrame = requestAnimationFrame(() => { motionFrame = null; prepareMotion(); });
+}).observe(document.querySelector('main'), { childList: true, subtree: true });
+reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+        document.querySelectorAll('.motion-item').forEach((element) => element.classList.add('motion-visible'));
+        motionObserver.disconnect();
+    }
+});

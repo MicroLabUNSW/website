@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 96" fill="none">
+  <title>MicroNano Biodevices Laboratory</title>
+  <desc>M and L microfluidic channels with circular inlet and outlet nodes and blue liquid inside the L.</desc>
+  <path d="M14 74V32C14 22 19 17 27 17C34 17 38 22 41 30L48 47L55 30C58 22 62 17 69 17C77 17 82 22 82 32V74" stroke="#102532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M109 21V61Q109 74 122 74H151" stroke="#102532" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M109 21V61Q109 74 122 74H151" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M109 36V61Q109 74 122 74H139" stroke="#269DD3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="109" cy="21" r="5" fill="#FFF" stroke="#102532" stroke-width="3"/>
+  <circle cx="151" cy="74" r="5" fill="#FFF" stroke="#102532" stroke-width="3"/>
+  <circle cx="14" cy="74" r="5" fill="#FFF" stroke="#102532" stroke-width="3"/>
+  <circle cx="82" cy="74" r="5" fill="#FFF" stroke="#102532" stroke-width="3"/>
+</svg>
